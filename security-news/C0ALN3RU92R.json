@@ -12,12 +12,13 @@
     "GHSA-2rq8-3rm6-2w8f": "56641180c49d6d273cdb1b7c0ea8a95551179d55ca5b531b66faf3818515f386",
     "GHSA-5qr3-w62x-jmwx": "42e9f2a0269069634bd8df0d08f30aaf7b8afcbc9178f1b4e35df7018c0aa332",
     "GHSA-p79r-mf8q-r78h": "ec04791276a64352920cf20aa7d811a9cab809c37bcf77221fe3b780b85828f2",
-    "GHSA-qhgm-jj2j-75wj": "4c2c09f8515a06a5b3e7e7b97deb9d80ee51bca28d777486a69cd0c979946576"
+    "GHSA-qhgm-jj2j-75wj": "4c2c09f8515a06a5b3e7e7b97deb9d80ee51bca28d777486a69cd0c979946576",
+    "GHSA-x8j4-g9rr-8j87": "3c1de2deec7c2138ce790e4960e69634556cfb4720a6c448e9abb15310d8ceed"
   },
   "digest": {
     "date": "2026-12-03",
     "ts": "1796238209.766989",
-    "count": 0
+    "count": 1
   },
   "lastCheckedAt": "2026-12-01T12:54:55.187Z"
 }
