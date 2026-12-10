@@ -13,12 +13,16 @@
     "GHSA-5qr3-w62x-jmwx": "42e9f2a0269069634bd8df0d08f30aaf7b8afcbc9178f1b4e35df7018c0aa332",
     "GHSA-p79r-mf8q-r78h": "ec04791276a64352920cf20aa7d811a9cab809c37bcf77221fe3b780b85828f2",
     "GHSA-qhgm-jj2j-75wj": "4c2c09f8515a06a5b3e7e7b97deb9d80ee51bca28d777486a69cd0c979946576",
-    "GHSA-x8j4-g9rr-8j87": "3c1de2deec7c2138ce790e4960e69634556cfb4720a6c448e9abb15310d8ceed"
+    "GHSA-x8j4-g9rr-8j87": "3c1de2deec7c2138ce790e4960e69634556cfb4720a6c448e9abb15310d8ceed",
+    "CVE-2026-106072": "84201413227c73eb36cf8c60f730acc7b279af1794d6b37d0892c1d918df2259",
+    "CVE-2026-143941": "3d8fed83ab139a0bec2f7e59422c17add8c0b3ccc3994f1e5f97cba49bbe9e10",
+    "CVE-2026-143942": "026fdf6496fc6255c3279d43ac660c8afe2f9a65a4ad38079504c0dc7e33edf0",
+    "CVE-2026-143948": "0a69b8fbf9a64f4cdf8cb5afc689db018e02be03834d6ad821752b4b58f9f2fe"
   },
   "digest": {
     "date": "2026-12-10",
     "ts": "1796903895.706479",
-    "count": 0
+    "count": 4
   },
   "lastCheckedAt": "2026-12-09T08:28:12.971Z"
 }
