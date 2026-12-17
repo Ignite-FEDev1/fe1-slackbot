@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { JIRA_CONFIG } from '../constant';
+import { markdownToAdf } from './adf';
 import { buildIssueUrl, jiraClient } from './client';
 
 export interface CreateTaskInput {
@@ -26,29 +27,6 @@ export interface CreatedIssue {
 }
 
 /**
- * LLM 이 만든 markdown-ish 텍스트를 Jira ADF 문단으로 변환한다.
- * fe1-web/app/create-ticket/page.tsx 의 변환 로직과 동일한 구조.
- */
-const toAdf = (text: string) => {
-  const lines = text.split('\n');
-  const content: Array<Record<string, unknown>> = [];
-
-  for (const raw of lines) {
-    const line = raw.trimEnd();
-    content.push({
-      type: 'paragraph',
-      content: line ? [{ type: 'text', text: line }] : [],
-    });
-  }
-
-  if (content.length === 0) {
-    content.push({ type: 'paragraph', content: [] });
-  }
-
-  return { type: 'doc', version: 1, content };
-};
-
-/**
  * FEHG 프로젝트에 "작업" 타입 티켓을 생성한다.
  * 공수/시작-종료일 등은 Jira 에서 직접 입력하므로 여기서 안 채운다.
  *
@@ -62,7 +40,7 @@ export const createFehgTask = async (
     summary: input.summary,
     issuetype: { name: '작업' },
     parent: { key: input.epicKey },
-    description: toAdf(input.description),
+    description: markdownToAdf(input.description),
   };
 
   if (input.assigneeAccountId) {
