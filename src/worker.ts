@@ -6,6 +6,7 @@ import {
   SLACK_USER_NAMES,
 } from './constant';
 import { getJiraCredsByAccountId } from './db';
+import { addOverviewLink } from './jira/adf';
 import { createFehgTask, CreatedIssue } from './jira/createIssue';
 import { updateIssue } from './jira/updateIssue';
 import { getActiveEpics } from './jira/epics';
@@ -237,9 +238,9 @@ const handleCreateTicketWork = async (p: CreateTicketWorkerPayload) => {
     }
   }
 
-  // Slack 쓰레드 링크를 description 하단에 추가
+  // Slack 쓰레드 링크를 작업개요에 추가
   const threadUrl = getSlackThreadUrl(p.channel, p.threadTs);
-  const descWithLink = `${p.description}\n\n---\n🔗 Slack 쓰레드: ${threadUrl}`;
+  const descWithLink = addOverviewLink(p.description, 'Slack 쓰레드', threadUrl);
 
   const created = await createFehgTask({
     summary: p.title,
@@ -327,9 +328,13 @@ const handleCreateTicketWork = async (p: CreateTicketWorkerPayload) => {
 };
 
 const handleBatchTicketWork = async (p: BatchTicketWorkerPayload) => {
-  // Slack 쓰레드 링크를 description 하단에 추가
+  // Slack 쓰레드 링크를 작업개요에 추가
   const batchThreadUrl = getSlackThreadUrl(p.channel, p.threadTs);
-  const batchDescWithLink = `${p.description}\n\n---\n🔗 Slack 쓰레드: ${batchThreadUrl}`;
+  const batchDescWithLink = addOverviewLink(
+    p.description,
+    'Slack 쓰레드',
+    batchThreadUrl,
+  );
 
   const results: Array<{
     slackUserId: string;
@@ -660,10 +665,10 @@ const handleRegenerateSummary = async (p: RegenerateWorkerPayload) => {
 const handleBatchTicketBulkUpdateWork = async (
   p: BatchTicketBulkUpdateWorkerPayload,
 ) => {
-  // Slack 쓰레드 링크를 description 에 재추가
+  // Slack 쓰레드 링크를 작업개요에 재추가
   const threadUrl = getSlackThreadUrl(p.channel, p.threadTs);
   const descWithLink = p.description
-    ? `${p.description}\n\n---\n🔗 Slack 쓰레드: ${threadUrl}`
+    ? addOverviewLink(p.description, 'Slack 쓰레드', threadUrl)
     : undefined;
 
   const results = await Promise.all(
@@ -833,9 +838,9 @@ const handleExtCreateTicketWork = async (p: ExtCreateTicketWorkerPayload) => {
     }
   }
 
-  // sourceUrl 이 있으면 description 하단에 추가
+  // sourceUrl 이 있으면 작업개요에 추가
   const descWithLink = p.sourceUrl
-    ? `${p.description}\n\n---\n🔗 원문: ${p.sourceUrl}`
+    ? addOverviewLink(p.description, '원문', p.sourceUrl)
     : p.description;
 
   const created = await createFehgTask({
@@ -914,7 +919,7 @@ const handleExtCreateTicketWork = async (p: ExtCreateTicketWorkerPayload) => {
  */
 const handleExtBatchTicketWork = async (p: ExtBatchTicketWorkerPayload) => {
   const descWithLink = p.sourceUrl
-    ? `${p.description}\n\n---\n🔗 원문: ${p.sourceUrl}`
+    ? addOverviewLink(p.description, '원문', p.sourceUrl)
     : p.description;
 
   const results: Array<{
