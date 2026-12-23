@@ -19,12 +19,14 @@
     "CVE-2026-143942": "026fdf6496fc6255c3279d43ac660c8afe2f9a65a4ad38079504c0dc7e33edf0",
     "CVE-2026-143948": "0a69b8fbf9a64f4cdf8cb5afc689db018e02be03834d6ad821752b4b58f9f2fe",
     "GHSA-p4f5-76q4-ffq7": "9e5515f85fcdf1e6a88f9fb52c97c3935cc0e3313b27f796ae3c67d3a62f824b",
-    "CVE-2026-143945": "2ecd361275d4ab8175efe70fa668083613a9d4bdfaea37123ae29b830ba1a592"
+    "CVE-2026-143945": "2ecd361275d4ab8175efe70fa668083613a9d4bdfaea37123ae29b830ba1a592",
+    "GHSA-f82v-jwr5-mffw": "58ed8c4da44890340ca97d200d12b5ed0682dab9e1ac041fabec1ae92f8e552e",
+    "GHSA-6746-99mh-37fc": "2f49bddb81ff46646ae1d393f9b17fcaba06e9ceb9c711ac61d470977d1f075a"
   },
   "digest": {
     "date": "2026-12-23",
     "ts": "1797998249.149819",
-    "count": 0
+    "count": 2
   },
   "lastCheckedAt": "2026-12-22T04:47:11.158Z"
 }
